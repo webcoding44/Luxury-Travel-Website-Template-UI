@@ -1,1 +1,81 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #f6eefb;
+  --color-brand-100: #ead6f6;
+  --color-brand-300: #b87fe0;
+  --color-brand-500: #8a2fb8;
+  --color-brand-600: #7425a0;
+  --color-brand-700: #5c1d86;
+  --color-brand-800: #43166a;
+  --color-brand-900: #2b0f45;
+  --color-sun: #f7a928;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #fff;
+  color: #1e1230;
+  overflow-x: hidden;
+}
+
+.grad-brand {
+  background: linear-gradient(135deg, #8a2fb8 0%, #5c1d86 55%, #3b1a7a 100%);
+}
+
+.grad-text-sun {
+  background: linear-gradient(90deg, #ffd36b, #f7a928 50%, #ff8a3d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.card-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(40, 10, 70, 0) 0%,
+    rgba(60, 15, 100, 0.35) 40%,
+    rgba(70, 20, 110, 0.95) 100%
+  );
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.shimmer:hover::after {
+  transform: translateX(120%);
+}
+
+/* date input tweaks */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+.hide-scroll {
+  scrollbar-width: none;
+}
